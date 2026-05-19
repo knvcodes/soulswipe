@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { View, Text, Image, ActivityIndicator } from "react-native";
-import { motion, AnimatePresence } from "motion/react";
+import { View, Text, Image, FlatList } from "react-native";
+import { AnimatePresence } from "motion/react";
 import { Sparkles } from "lucide-react";
 import React from "react";
 import { FlyingHeartData, UserData } from "@/src/utils/types";
@@ -9,7 +9,9 @@ import { COLORS, globalStyles } from "@/src/styles/theme";
 import { PhotoCarousel } from "@/src/components/MatchCard/PhotoCarousal";
 import { CardActions } from "@/src/components/MatchCard/CardAction";
 import { FlyingHeart } from "@/src/components/MatchCard/FlyingHeart";
-import { MatchOverlay } from "@/src/components/MatchCard/MatchOverlay";
+
+const CARD_HEIGHT = 700;
+const CARD_SPACING = 50;
 
 export const FindMatchView = () => {
   const [feed] = useState<UserData[]>(FEED_USERS);
@@ -59,72 +61,68 @@ export const FindMatchView = () => {
   const photos = currentUser.photos || [currentUser.image_url];
 
   return (
-    <View style={[styles.swipeContainer, { flex: 1, minHeight: 400 }]}>
+    <View style={[styles.swipeContainer]}>
       <AnimatePresence mode="popLayout">
-        <motion.div
-          key={currentUser.id}
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{
-            x: currentIndex % 2 === 0 ? 500 : -500,
-            opacity: 0,
-            rotate: currentIndex % 2 === 0 ? 20 : -20,
-          }}
-          transition={{ type: "spring", damping: 20, stiffness: 300 }}
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-            flexGrow: 1,
-          }}
-        >
-          <View style={[styles.card, { flex: 1 }]}>
-            <Image
-              source={{ uri: photos[photoIndex] }}
-              style={styles.cardImage}
-              resizeMode="cover"
-            />
-
-            <PhotoCarousel
-              photos={photos}
-              currentIndex={photoIndex}
-              onChange={setPhotoIndex}
-            />
-
-            <View style={styles.cardOverlay} />
-
-            <View style={[styles.cardInfo, showInfo && styles.showInfo]}>
-              <View style={globalStyles.badge}>
-                <Text style={globalStyles.badgeText}>VERIFIED</Text>
-              </View>
-              <View style={styles.nameRow}>
-                <Text style={styles.cardName}>{currentUser.name}</Text>
-                <Text style={styles.cardAge}>{currentUser.age}</Text>
-              </View>
-              {showInfo && (
-                <View style={styles.bioContainer}>
-                  <Text style={styles.cardBio}>"{currentUser.bio}"</Text>
+        {feed.length > 0 && (
+          <FlatList
+            data={feed}
+            keyExtractor={(item: UserData) => item.id.toString()}
+            pagingEnabled
+            showsVerticalScrollIndicator={false}
+            decelerationRate="fast"
+            snapToInterval={CARD_HEIGHT + CARD_SPACING}
+            snapToAlignment="start"
+            contentContainerStyle={{
+              paddingVertical: 20,
+              gap: CARD_SPACING,
+            }}
+            renderItem={({ item }) => {
+              const currentUser: UserData = item;
+              return (
+                <View style={styles.card} key={currentUser.id} id="view">
+                  <Image
+                    source={{
+                      uri:
+                        currentUser.photos[photoIndex] || currentUser.image_url,
+                    }}
+                    style={styles.cardImage}
+                    resizeMode="cover"
+                  />
+                  <PhotoCarousel
+                    photos={photos}
+                    currentIndex={photoIndex}
+                    onChange={setPhotoIndex}
+                  />
+                  <View style={styles.cardOverlay} />
+                  <View style={[styles.cardInfo, showInfo && styles.showInfo]}>
+                    <View style={globalStyles.badge}>
+                      <Text style={globalStyles.badgeText}>VERIFIED</Text>
+                    </View>
+                    <View style={styles.nameRow}>
+                      <Text style={styles.cardName}>{currentUser.name}</Text>
+                      <Text style={styles.cardAge}>{currentUser.age}</Text>
+                    </View>
+                    {showInfo && (
+                      <View style={styles.bioContainer}>
+                        <Text style={styles.cardBio}>"{currentUser.bio}"</Text>
+                      </View>
+                    )}
+                  </View>
+                  {flyingHearts.map((heart: FlyingHeartData) => (
+                    <FlyingHeart key={heart.id} heart={heart} />
+                  ))}
+                  <CardActions
+                    user={currentUser}
+                    onSwipeLeft={(user) => handleSwipe("left", user)}
+                    onSwipeRight={(user) => handleSwipe("right", user)}
+                    onToggleInfo={() => setShowInfo(!showInfo)}
+                  />
                 </View>
-              )}
-            </View>
-
-            {flyingHearts.map((heart: FlyingHeartData) => (
-              <FlyingHeart key={heart.id} heart={heart} />
-            ))}
-
-            <CardActions
-              user={currentUser}
-              onSwipeLeft={(user) => handleSwipe("left", user)}
-              onSwipeRight={(user) => handleSwipe("right", user)}
-              onToggleInfo={() => setShowInfo(!showInfo)}
-            />
-          </View>
-        </motion.div>
+              );
+            }}
+          ></FlatList>
+        )}
       </AnimatePresence>
-
-      <MatchOverlay match={showMatch} onClose={() => setShowMatch(null)} />
     </View>
   );
 };
@@ -136,11 +134,15 @@ const styles = {
     paddingBlock: 20,
   },
   swipeContainer: {
-    flex: 1,
-    padding: 20,
+    // padding: 20,
+    height: "100%",
   } as React.CSSProperties,
+  scrollContainer: {
+    height: "100%",
+    display: "flex",
+    flexFlow: "column",
+  },
   card: {
-    flex: 1,
     overflow: "hidden",
     backgroundColor: "rgba(255,255,255,0.05)",
     position: "relative",
@@ -148,6 +150,8 @@ const styles = {
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.3,
     shadowRadius: 20,
+    height: CARD_HEIGHT,
+    marginBottom: CARD_SPACING,
   } as React.CSSProperties,
   cardImage: {
     width: "100%",
@@ -164,9 +168,9 @@ const styles = {
   } as React.CSSProperties,
   cardInfo: {
     position: "absolute",
-    bottom: 90,
-    left: 20,
-    right: 20,
+    bottom: 0,
+    paddingInline: 20,
+    paddingBottom: 80,
   } as React.CSSProperties,
   nameRow: {
     flexDirection: "row",
@@ -196,7 +200,6 @@ const styles = {
   bioContainer: {
     padding: 12,
     marginTop: 10,
-    backdropFilter: "blur(10px)",
   } as React.CSSProperties,
   endIconContainer: {
     width: 100,
