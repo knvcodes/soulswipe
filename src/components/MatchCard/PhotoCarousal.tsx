@@ -43,6 +43,7 @@ const styles = {
     left: 0,
     flexDirection: "row",
     zIndex: 5,
+    height: "80%",
   } as React.CSSProperties,
   photoIndicators: {
     position: "absolute",
@@ -55,10 +56,10 @@ const styles = {
     zIndex: 10,
   } as React.CSSProperties,
   photoDot: {
-    flex: 1,
-    height: 4,
+    width: 10,
+    height: 10,
     backgroundColor: "rgba(255,255,255,0.3)",
-    borderRadius: 2,
+    borderRadius: 100,
   } as React.CSSProperties,
   photoDotActive: {
     backgroundColor: "white",

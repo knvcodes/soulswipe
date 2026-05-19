@@ -60,12 +60,8 @@ const styles = {
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    backgroundColor: "rgba(15, 23, 42, 0.8)",
+    backgroundColor: "rgba(0, 0, 0, 0.8)",
     backdropFilter: "blur(20px)",
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    borderColor: "rgba(255,255,255,0.05)",
-    borderWidth: 1,
   } as React.CSSProperties,
   tabItem: {
     alignItems: "center",

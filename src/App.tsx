@@ -2,13 +2,10 @@ import { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { globalStyles, COLORS } from "./styles/theme";
-// import { LoginView } from "./components/LoginView";
-// import { SwipeView } from "./components/SwipeView";
-// import { MatchesView } from "./components/MatchesView";
-// import { ProfileView } from "./components/ProfileView";
 import { Navbar } from "./components/Navbar/Navbar";
 import { TabBar } from "./components/Tabbar/Tabbar";
-import { MatchCard } from "./components/MatchCard/MatchCard";
+import { ProfileView } from "./views/Profile/ProfileView";
+import { FindMatchView } from "./views/FindMatch/FindMatchView";
 
 export default function App() {
   const [userId, setUserId] = useState<string | null>(
@@ -42,12 +39,12 @@ export default function App() {
 
         <View style={styles.content}>
           <Routes>
-            <Route path="/" element={<MatchCard />} />
-            {/* <Route path="/matches" element={<MatchesView />} />
+            <Route path="/" element={<FindMatchView />} />
+            {/* <Route path="/matches" element={<MatchesView />} /> */}
             <Route
               path="/profile"
               element={<ProfileView onLogout={handleLogout} />}
-            />  */}
+            />
           </Routes>
         </View>
 

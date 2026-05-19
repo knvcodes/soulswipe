@@ -2,16 +2,16 @@ import { useState } from "react";
 import { View, Text, Image, ActivityIndicator } from "react-native";
 import { motion, AnimatePresence } from "motion/react";
 import { Sparkles } from "lucide-react";
-import { MatchOverlay } from "./MatchOverlay";
 import React from "react";
 import { FlyingHeartData, UserData } from "@/src/utils/types";
 import { FEED_USERS } from "@/src/utils/staticData";
 import { COLORS, globalStyles } from "@/src/styles/theme";
-import { PhotoCarousel } from "./PhotoCarousal";
-import { CardActions } from "./CardAction";
-import { FlyingHeart } from "./FlyingHeart";
+import { PhotoCarousel } from "@/src/components/MatchCard/PhotoCarousal";
+import { CardActions } from "@/src/components/MatchCard/CardAction";
+import { FlyingHeart } from "@/src/components/MatchCard/FlyingHeart";
+import { MatchOverlay } from "@/src/components/MatchCard/MatchOverlay";
 
-export const MatchCard = () => {
+export const FindMatchView = () => {
   const [feed] = useState<UserData[]>(FEED_USERS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showMatch, setShowMatch] = useState<UserData | null>(null);
@@ -80,7 +80,7 @@ export const MatchCard = () => {
             flexGrow: 1,
           }}
         >
-          <View style={[styles.card, { flex: 1, borderRadius: 20 }]}>
+          <View style={[styles.card, { flex: 1 }]}>
             <Image
               source={{ uri: photos[photoIndex] }}
               style={styles.cardImage}
@@ -95,7 +95,7 @@ export const MatchCard = () => {
 
             <View style={styles.cardOverlay} />
 
-            <View style={styles.cardInfo}>
+            <View style={[styles.cardInfo, showInfo && styles.showInfo]}>
               <View style={globalStyles.badge}>
                 <Text style={globalStyles.badgeText}>VERIFIED</Text>
               </View>
@@ -130,17 +130,19 @@ export const MatchCard = () => {
 };
 
 const styles = {
+  showInfo: {
+    background: "rgba(0,0,0,0.2)",
+    width: "100%",
+    paddingBlock: 20,
+  },
   swipeContainer: {
     flex: 1,
     padding: 20,
   } as React.CSSProperties,
   card: {
     flex: 1,
-    borderRadius: 40,
     overflow: "hidden",
     backgroundColor: "rgba(255,255,255,0.05)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
     position: "relative",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 10 },
@@ -192,9 +194,7 @@ const styles = {
     lineHeight: 22,
   } as React.CSSProperties,
   bioContainer: {
-    backgroundColor: "rgba(0,0,0,0.5)",
     padding: 12,
-    borderRadius: 12,
     marginTop: 10,
     backdropFilter: "blur(10px)",
   } as React.CSSProperties,
