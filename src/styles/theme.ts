@@ -1,0 +1,96 @@
+import { StyleSheet } from "react-native";
+
+export const COLORS = {
+  primary: "#4f46e5",
+  accent: "#818cf8",
+  pink: "#ec4899",
+  red: "#ef4444",
+  green: "#34d399",
+  gold: "#fbbf24",
+  white: "#ffffff",
+  black: "#000000",
+  glass: {
+    bg: "rgba(255,255,255,0.05)",
+    border: "rgba(255,255,255,0.1)",
+    borderLight: "rgba(255,255,255,0.2)",
+    textMuted: "rgba(255,255,255,0.4)",
+    textDim: "rgba(255,255,255,0.6)",
+    textBright: "rgba(255,255,255,0.8)",
+    textFull: "rgba(255,255,255,0.9)",
+  },
+};
+
+export const globalStyles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: COLORS.black,
+    maxWidth: 450,
+    alignSelf: "center",
+    width: "100%",
+    overflow: "hidden",
+    position: "relative",
+  },
+  centered: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 40,
+  },
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  textInput: {
+    backgroundColor: COLORS.glass.bg,
+    borderWidth: 1,
+    borderColor: COLORS.glass.border,
+    borderRadius: 15,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+    color: COLORS.white,
+    fontSize: 16,
+    width: "100%",
+  },
+  primaryBtn: {
+    backgroundColor: COLORS.white,
+    width: "100%",
+    paddingVertical: 18,
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  primaryBtnText: {
+    color: COLORS.black,
+    fontWeight: "bold",
+    fontSize: 18,
+  },
+  section: {
+    backgroundColor: COLORS.glass.bg,
+    borderRadius: 20,
+    padding: 25,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.05)",
+  },
+  sectionTitle: {
+    color: COLORS.accent,
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1,
+  },
+  badge: {
+    alignSelf: "flex-start",
+    backgroundColor: COLORS.glass.bg,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: COLORS.glass.borderLight,
+  },
+  badgeText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+});

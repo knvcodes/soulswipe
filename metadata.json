@@ -1,0 +1,10 @@
+{
+  "name": "SoulSwipe",
+  "description": "A vibrant, mobile-first dating application with real-time discovery, swiping, and matching.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
